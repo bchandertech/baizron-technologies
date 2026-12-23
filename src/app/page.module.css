@@ -41,13 +41,9 @@
   padding: 64px 0 40px;
 }
 
-.intro h1 {
+.previewTitle {
   margin: 12px 0;
   color: var(--color-brand-navy);
-  font-family: var(--font-heading);
-  font-size: clamp(32px, 5vw, 48px);
-  letter-spacing: -0.035em;
-  line-height: 1.1;
 }
 
 .intro > p:last-child,

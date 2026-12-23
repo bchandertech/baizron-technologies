@@ -4,11 +4,11 @@ This tracker preserves the sprint sequence and acceptance criteria from the Buil
 
 ## Current status
 
-- **Current sprint:** Sprint 2 — Design system and layout; the Reusable Container and Section task is complete after the Reusable Button task. Stop before starting another component and wait for owner approval.
+- **Current sprint:** Sprint 2 — Design system and layout; reusable Button, Container/Section, and typography components are implemented and locally verified. Typography has owner visual approval; wait for owner approval before starting another task.
 - **Sprint 0 status:** Owner-approved deferrals remain pending. External business setup, domain, hosting, email, analytics, and credentials do not block local development, local previews, or tests.
 - **Sprint 1 status:** Local formatting, lint, typecheck, unit/integration coverage, audit, static preview build, Playwright/axe, and the production pending-value guard were verified locally on 23 December 2026. Acceptance remains incomplete: the temporary email-test Function is absent; GitHub-hosted CI/secret scanning and external hosting/email delivery are unverified.
-- **Sprint 2 status:** The owner-approved palette/font pairing, centralized tokens, self-hosted fonts, reusable Button, and reusable Container/Section layout components are implemented and verified. Other Sprint 2 tasks remain pending.
-- **Design system status:** Owner-approved colors and typography are centralized in Tailwind `@theme`; Geist and Inter variable WOFF2 files are self-hosted with their OFL licenses.
+- **Sprint 2 status:** The owner-approved visual direction, centralized palette and typography tokens, self-hosted fonts, reusable Button, Container/Section layout, and typography components are implemented and verified. Other Sprint 2 tasks remain pending.
+- **Design system status:** Warm porcelain, midnight navy, cobalt, pale blue, and the Geist/Inter type pairing are centralized in Tailwind `@theme`; both variable WOFF2 fonts are self-hosted with their OFL licenses.
 - **Local development rule:** Deferred external setup is not a blocker for local implementation, local preview, or tests. Keep all external acceptance pending and retain the production pending-value guard.
 - **Rule:** Complete one task at a time, stop at its boundary, and wait for owner approval before starting the next task or sprint.
 - A checked item requires verification evidence; items without evidence remain unchecked.
@@ -56,11 +56,12 @@ This tracker preserves the sprint sequence and acceptance criteria from the Buil
 
 ## Sprint 2 — Design system and layout
 
-**Scope:** Approved design tokens, self-hosted font, reusable `Container`, `Button`, `Card`, `Badge`, `Field`, `SectionHeading`, and `SkipLink`; header, accessible mobile menu, footer, and custom 404.
+**Scope:** Approved design tokens, self-hosted font, reusable `Container`, `Button`, `Heading`, `Text`, `SectionHeading`, `Card`, `Badge`, `Field`, and `SkipLink`; header, accessible mobile menu, footer, and custom 404.
 
-**Reusable Button task:** Complete. The owner approved the palette, typography, and button treatment on 23 December 2026. The development-only preview uses the actual component; see current task evidence for verification. Wait for approval before starting another component.
+**Reusable Button task:** Complete. The owner approved the palette, typography, and button treatment on 23 December 2026. The development-only preview uses the actual component; see current task evidence for verification.
 
 - [x] Reusable Container and Section components are implemented and verified.
+- [x] Reusable Heading, Text, and SectionHeading components are implemented, verified, and visually approved by the owner.
 - [ ] Menu is keyboard-operable, closes on Escape, and returns focus.
 - [ ] No horizontal scroll at 320 px.
 - [ ] Contrast passes AA and reduced motion is respected.
@@ -221,3 +222,17 @@ Verification:
 - Development screenshots: `test-results/design-preview-desktop.png` and `test-results/design-preview-mobile.png`.
 
 No Header, Footer, Homepage, or other unapproved Sprint 2 component was implemented.
+
+### Reusable Typography implementation — 23 December 2026
+
+Added semantic `Heading` levels h1–h6 with independent display/title/subtitle/compact visual variants; `Text` body/small/caption variants; and a `SectionHeading` with eyebrow, optional description, left/center alignment, and inverse/default treatments. Refined the shared responsive type scale and colors to the owner-approved warm porcelain, midnight navy, cobalt, and pale-blue direction; retained the self-hosted Geist Sans and Inter font pairing. Updated the development-only preview palette and aligned the existing Button with pill corners and restrained motion that respects reduced-motion preferences. The production route remains unchanged.
+
+Verification:
+
+- `npm run format:check`, `npm run lint`, and `npm run typecheck` passed.
+- `npm run test:coverage -- --runInBand` passed: 6 suites, 52 tests, 100% statements, branches, functions, and lines.
+- `npm run build` passed as a static export; `npm run test:e2e` passed 2 Chromium Playwright/axe tests, and the production export excludes the development-only review board.
+- The live development preview was visually inspected at desktop and mobile sizes and measured at 320, 390, 768, 1024, and 1440 px with no horizontal overflow; both self-hosted fonts loaded.
+- axe reported 0 violations at 390 px and 1440 px. Browser verification confirmed the Button hover lift is disabled when reduced motion is requested.
+
+The owner approved this visual direction. Wait for owner approval before beginning another Sprint 2 task. No Header, Footer, Homepage, Hero Section, or other unapproved component was implemented.

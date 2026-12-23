@@ -4,7 +4,7 @@
   justify-content: center;
   gap: 0.5rem;
   border: 1px solid transparent;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-button);
   font-family: var(--font-button);
   font-weight: 600;
   line-height: 1.4;
@@ -15,7 +15,14 @@
     background-color 150ms ease,
     border-color 150ms ease,
     color 150ms ease,
-    box-shadow 150ms ease;
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
 }
 
 .button:focus-visible {
@@ -52,10 +59,12 @@
 .primary {
   background-color: var(--color-brand-blue);
   color: var(--color-surface-default);
+  box-shadow: 0 7px 18px rgb(49 92 245 / 18%);
 }
 
 .primary:hover:not(:disabled) {
   background-color: var(--color-brand-blue-hover);
+  box-shadow: 0 9px 22px rgb(49 92 245 / 23%);
 }
 
 .primary:active:not(:disabled) {

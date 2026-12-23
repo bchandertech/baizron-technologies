@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import type { ButtonSize, ButtonVariant } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import { Heading, SectionHeading, Text } from "@/components/ui/typography";
 import styles from "./page.module.css";
 
 const variants = [
@@ -31,13 +32,59 @@ export default function Home() {
 
         <section className={styles.intro}>
           <p className={styles.eyebrow}>Sprint 2 · visual review</p>
-          <h1>Review the proposed button direction</h1>
+          <Heading level={1} variant="display" className={styles.previewTitle}>
+            Review the reusable typography direction
+          </Heading>
           <p>
-            The palette and font pairing are approved. This local review board
-            shows the component states and is excluded from the production
-            export.
+            The approved visual direction guides this local review board. It
+            showcases reusable typography alongside the shared controls and is
+            excluded from the production export.
           </p>
         </section>
+
+        <Section
+          aria-labelledby="typography-title"
+          spacing="compact"
+          className="border-border border-y"
+        >
+          <Container>
+            <SectionHeading
+              eyebrow="Reusable typography"
+              title="Clear hierarchy at every screen size"
+              titleId="typography-title"
+              description="Geist Sans headings and Inter body text use the shared responsive scale, with semantic heading levels kept independent from visual size."
+            />
+
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              <div className="border-border bg-surface-soft flex min-w-0 flex-col gap-4 rounded-xl border p-5">
+                <Heading level={3} variant="subtitle">
+                  Semantic heading, independent visual variant
+                </Heading>
+                <Text>
+                  Body text uses the Inter family, a comfortable line height,
+                  and a readable measure for longer content.
+                </Text>
+                <Text variant="small" color="muted">
+                  Small text supports secondary details without losing
+                  legibility.
+                </Text>
+                <Text variant="caption" color="brand">
+                  Caption · 12 px minimum
+                </Text>
+              </div>
+              <div className="bg-brand-navy flex min-w-0 flex-col justify-center gap-4 rounded-xl p-5">
+                <SectionHeading
+                  eyebrow="Centered example"
+                  title="Section headings can align centrally"
+                  variant="subtitle"
+                  align="center"
+                  color="inverse"
+                  description="An optional description sits below the title with accessible contrast on navy."
+                />
+              </div>
+            </div>
+          </Container>
+        </Section>
 
         <Section
           aria-labelledby="layout-title"
@@ -66,17 +113,17 @@ export default function Home() {
         </Section>
 
         <section className={styles.tokens} aria-labelledby="palette-title">
-          <h2 id="palette-title">Proposed palette</h2>
+          <h2 id="palette-title">Approved visual direction</h2>
           <ul className={styles.swatches}>
             {[
-              ["Deep Navy", "#0B1220"],
-              ["Royal Blue", "#2563EB"],
-              ["Blue Hover", "#1D4ED8"],
-              ["Light Slate", "#F1F5F9"],
-              ["Off-white", "#F8FAFC"],
-              ["White", "#FFFFFF"],
-              ["Ink", "#0F172A"],
-              ["Slate Text", "#475569"],
+              ["Midnight Navy", "#101A2D"],
+              ["Cobalt", "#315CF5"],
+              ["Cobalt Hover", "#2347CE"],
+              ["Pale Blue", "#E7EDFF"],
+              ["Warm Porcelain", "#F5F4F0"],
+              ["Soft Surface", "#FFFEFA"],
+              ["Ink", "#111827"],
+              ["Muted Slate", "#596273"],
             ].map(([name, value]) => (
               <li className={styles.swatch} key={name}>
                 <span

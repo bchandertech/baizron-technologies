@@ -1,28 +1,43 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-navy: #0b1220;
-  --color-brand-blue: #2563eb;
-  --color-brand-blue-hover: #1d4ed8;
-  --color-accent-sky: #60a5fa;
-  --color-surface-slate: #f1f5f9;
-  --color-surface-slate-active: #cbd5e1;
-  --color-surface-soft: #f8fafc;
-  --color-surface-default: #ffffff;
-  --color-ink: #0f172a;
-  --color-text-muted: #475569;
-  --color-border: #e2e8f0;
+  --color-brand-navy: #101a2d;
+  --color-brand-blue: #315cf5;
+  --color-brand-blue-hover: #2347ce;
+  --color-accent-sky: #a8c0ff;
+  --color-surface-slate: #e7edff;
+  --color-surface-slate-active: #d6e0ff;
+  --color-surface-soft: #f5f4f0;
+  --color-surface-default: #fffefa;
+  --color-ink: #111827;
+  --color-text-muted: #596273;
+  --color-border: #e4e6eb;
   --color-whatsapp-green: #25d366;
-  --color-whatsapp-text: #0b1220;
+  --color-whatsapp-text: #111827;
   --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
   --font-heading: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   --font-button: var(--font-inter), Arial, Helvetica, sans-serif;
-  --radius-control: 0.5rem;
-  --radius-card: 0.75rem;
+  --text-heading-display: clamp(2.875rem, 5.2vw, 4.5rem);
+  --text-heading-display--line-height: 0.99;
+  --text-heading-title: clamp(2rem, 3.8vw, 3rem);
+  --text-heading-title--line-height: 1.08;
+  --text-heading-subtitle: clamp(1.25rem, 1.7vw, 1.5rem);
+  --text-heading-subtitle--line-height: 1.25;
+  --text-heading-compact: clamp(1.0625rem, 1.4vw, 1.25rem);
+  --text-heading-compact--line-height: 1.35;
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.55;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --radius-control: 0.625rem;
+  --radius-button: 9999px;
+  --radius-card: 1rem;
 }
 
 body {
-  background: var(--color-surface-default);
+  background: var(--color-surface-soft);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
