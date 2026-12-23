@@ -1,69 +1,169 @@
-import Image from "next/image";
+import { siteIdentity } from "@/config/site";
+import { Button } from "@/components/ui/button";
+import type { ButtonSize, ButtonVariant } from "@/components/ui/button";
+import { Container } from "@/components/ui/container";
+import { Section } from "@/components/ui/section";
+import styles from "./page.module.css";
+
+const variants = [
+  { label: "Primary", variant: "primary" },
+  { label: "Secondary", variant: "secondary" },
+  { label: "Outline", variant: "outline" },
+  { label: "Ghost", variant: "ghost" },
+] satisfies ReadonlyArray<{ label: string; variant: ButtonVariant }>;
+
+const sizes = [
+  { label: "Small", size: "small" },
+  { label: "Medium", size: "medium" },
+  { label: "Large", size: "large" },
+] satisfies ReadonlyArray<{ label: string; size: ButtonSize }>;
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+  if (process.env.NODE_ENV === "development") {
+    return (
+      <main className={styles.preview}>
+        <header className={styles.header}>
+          <strong>{siteIdentity.name}</strong>
+          <span className={styles.previewLabel}>
+            LOCAL PREVIEW · NOT FOR PRODUCTION
+          </span>
+        </header>
+
+        <section className={styles.intro}>
+          <p className={styles.eyebrow}>Sprint 2 · visual review</p>
+          <h1>Review the proposed button direction</h1>
+          <p>
+            The palette and font pairing are approved. This local review board
+            shows the component states and is excluded from the production
+            export.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        </section>
+
+        <Section
+          aria-labelledby="layout-title"
+          spacing="compact"
+          variant="soft"
+          className="border-border border-y"
+        >
+          <Container>
+            <h2
+              id="layout-title"
+              className="font-heading text-brand-navy mb-6 text-2xl"
+            >
+              Container and section layout
+            </h2>
+            <Container
+              as="article"
+              aria-label="Nested layout example"
+              className="rounded-card border-border bg-surface-default border p-4 sm:p-6"
+            >
+              <p className="text-text-muted m-0">
+                1200 px maximum content width · responsive safe gutters · nested
+                content
+              </p>
+            </Container>
+          </Container>
+        </Section>
+
+        <section className={styles.tokens} aria-labelledby="palette-title">
+          <h2 id="palette-title">Proposed palette</h2>
+          <ul className={styles.swatches}>
+            {[
+              ["Deep Navy", "#0B1220"],
+              ["Royal Blue", "#2563EB"],
+              ["Blue Hover", "#1D4ED8"],
+              ["Light Slate", "#F1F5F9"],
+              ["Off-white", "#F8FAFC"],
+              ["White", "#FFFFFF"],
+              ["Ink", "#0F172A"],
+              ["Slate Text", "#475569"],
+            ].map(([name, value]) => (
+              <li className={styles.swatch} key={name}>
+                <span
+                  aria-hidden="true"
+                  className={styles.swatchColor}
+                  style={{ backgroundColor: value }}
+                />
+                <span>{name}</span>
+                <code>{value}</code>
+              </li>
+            ))}
+          </ul>
+          <div className={styles.typeSample}>
+            <div>
+              <h3>Typography direction</h3>
+              <p>Geist Sans headings · Inter body and controls</p>
+            </div>
+            <p>
+              Approved variable WOFF2 fonts are self-hosted for static delivery.
+            </p>
+          </div>
+        </section>
+
+        <section className={styles.buttons} aria-labelledby="button-title">
+          <div className={styles.sectionHeading}>
+            <div>
+              <p className={styles.eyebrow}>Component proposal</p>
+              <h2 id="button-title">Button variants and states</h2>
+            </div>
+            <p>
+              Controls are visual examples only; they do not perform actions.
+            </p>
+          </div>
+
+          <div className={styles.variantGrid}>
+            {variants.map(({ label, variant }) => (
+              <article className={styles.variantCard} key={label}>
+                <h3>{label}</h3>
+                <div className={styles.sizeRow}>
+                  {sizes.map(({ label: sizeLabel, size }) => (
+                    <Button key={size} variant={variant} size={size}>
+                      {sizeLabel}
+                    </Button>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className={styles.stateGrid}>
+            <article className={styles.stateCard}>
+              <h3>Disabled</h3>
+              <Button disabled>Unavailable</Button>
+            </article>
+            <article className={styles.stateCard}>
+              <h3>Loading</h3>
+              <Button isLoading>Saving</Button>
+            </article>
+            <article className={styles.stateCard}>
+              <h3>Leading icon</h3>
+              <Button leadingIcon={<span>+</span>}>Add item</Button>
+            </article>
+            <article className={styles.stateCard}>
+              <h3>Trailing icon</h3>
+              <Button variant="outline" trailingIcon={<span>→</span>}>
+                Continue
+              </Button>
+            </article>
+            <article className={`${styles.stateCard} ${styles.fullWidthCard}`}>
+              <h3>Full width</h3>
+              <Button fullWidth>Request a Quote</Button>
+            </article>
+          </div>
+
+          <p className={styles.reviewNote}>
+            These examples use the approved shared design tokens and Button
+            component. The review board is development-only, not production
+            content.
+          </p>
+        </section>
       </main>
-    </div>
+    );
+  }
+
+  return (
+    <main>
+      <h1>{siteIdentity.name}</h1>
+    </main>
   );
 }

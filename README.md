@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Baizron Technology
 
-## Getting Started
+Static Next.js App Router foundation for Cloudflare Pages. The homepage, design
+system, navigation UI, and other product screens are intentionally not built in
+this sprint.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Local development needs no Cloudflare or email credentials. If you use local
+environment files, copy `.env.example` to `.env.local` and
+`.dev.vars.example` to `.dev.vars`; leave owner-controlled values unset until
+they are approved. These local files are ignored by Git.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run format:check
+npm run lint
+npm run typecheck
+npm test -- --runInBand
+npm run build
+```
 
-## Learn More
+`npm run build` defaults to preview behavior locally. Production builds must
+set `DEPLOY_ENV=production` and remain blocked until all required site values
+are confirmed; do not change the production guard to work around pending owner
+inputs.
 
-To learn more about Next.js, take a look at the following resources:
+## Project layout
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `src/app`: App Router routes and root layout.
+- `src/components`, `src/content`, `src/config`, `src/lib`, `src/types`,
+  `src/utils`, `src/hooks`: reusable UI, content, shared configuration, and
+  application logic.
+- `functions`: Cloudflare Pages Functions, separate from browser code.
+- `public`: static assets and Cloudflare headers.
+- `scripts`: build and validation helpers.
+- `tests`: unit, integration, and end-to-end coverage.
+- `docs`: product/build specifications and operational runbooks.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Shared site identity, navigation data, and pending business values live in
+`src/config/site.ts`.
 
-## Deploy on Vercel
+## Cloudflare Pages
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Hosting and account setup are owner-controlled and remain pending. Once
+approved, configure the Pages build command as `npm run build`, the output
+directory as `out`, and the Node version from `.nvmrc`. Deploy production from
+`main`; keep `dev` as the development branch and do not enable its preview
+deployments until approved. See
+[`docs/runbooks/cloudflare-pages.md`](./docs/runbooks/cloudflare-pages.md).
