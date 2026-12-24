@@ -1,16 +1,21 @@
 # Baizron Technology — UI Design Specification
 
-**Version:** 1.0  
-**Date:** 23 December 2026  
-**Status:** Proposed design baseline
+**Version:** 1.1 · **Date:** 24 December 2026 · **Status:** Owner-approved — premium 3D visual direction
 
-This is a Markdown conversion of `Baizron_Technology_UI_Design_Specification.docx`. The source refers to a “latest supplied screen.webp”; that image is not included in the supplied `docs` folder, so this conversion does not reconstruct or infer its contents. Final owner approval is required for the proposed visual direction and assets below.
+This is a Markdown conversion of `Baizron_Technology_UI_Design_Specification.docx`. The source refers to a “latest supplied screen.webp”; that image is not included in the supplied `docs` folder, so this conversion does not reconstruct or infer its contents.
 
-Create an original, premium corporate website that converts visitors into genuine enquiries for web development, software development, SEO, and maintenance. The website should feel carefully designed by an experienced UI/UX professional, with visual confidence, restrained motion, and clearly written content.
+The owner approved the premium 3D visual direction on 24 December 2026 and later authorized Hero implementation after Sprint 2. These approvals do not resolve the open PRD claim conflict or approve pending brand assets, embedded artwork claims/marks, or copy.
+
+Create an original, premium corporate website that converts visitors into genuine enquiries for web development, software development, SEO, and maintenance. The owner-approved direction for future visual work is immersive and dimensional, with cinematic original 3D artwork, layered compositions, realistic lighting, and floating device mockups. It must remain distinctively Baizron, readable, accessible, fast, and grounded in verified business facts. Approval of this direction does not authorize implementation or change the sprint order.
 
 ## 1. Creative direction
 
-- Primary direction: modern editorial corporate UI, bold but controlled headings, clean white/navy section rhythm, royal-blue actions, and authentic photography.
+- Primary direction: premium, immersive digital-agency experience using original 3D visuals and floating device mockups in selected high-impact compositions. Keep the existing approved navy/royal-blue identity, typography, and shared design tokens; this proposal does not approve new palette or font changes.
+- Pair cinematic navy/royal-blue artwork, including restrained gradients in artwork, with clear editorial typography, purposeful negative space, and simple semantic UI. Depth belongs primarily in hero and selected content artwork; navigation, forms, and reading surfaces must remain calm, legible, and easy to use rather than becoming a generic 3D/SaaS template.
+- Use smooth entrance transitions, subtle parallax, and restrained micro-interactions only where they improve hierarchy. Do not hijack scrolling, require motion to understand content, or use continuous heavy animation.
+- Custom visual assets will be supplied separately as original AI-generated artwork. Before use, verify the generator's terms and commercial-use permissions, check outputs for recognizable third-party marks or copied compositions, and record creator/provider, source brief, rights, license/terms, modifications, file path, and usage in `docs/ASSET-LICENSING.md`. AI generation alone is not proof of usage rights.
+- This website-art direction does not resolve or modify the separate WhatsApp character artwork/format decision in `docs/CONFLICTS.md`; that asset remains pending its own approval.
+- Prefer pre-rendered, optimized WebP/AVIF artwork with reserved dimensions and an accessible static presentation. CSS perspective and animation are preferred when sufficient. WebGL/Three.js is not a default dependency; consider it only when the approved visual requirement cannot be met appropriately otherwise and performance, accessibility, mobile, and static-export constraints are verified.
 - Founder-led positioning: professional and approachable for Delhi NCR small businesses and remote international clients. Capture leads without aggressive pop-ups.
 - Scope: 15 P0 routes from PRD V1.0, designed for desktop and mobile. Add no product features, fake testimonials, customer logos, pricing, or result claims.
 
@@ -26,37 +31,40 @@ Create an original, premium corporate website that converts visitors into genuin
 | WebFX        | Portfolio organization and conversion-minded content          |
 | PageTraffic  | Local SEO service messaging and customer search intent        |
 
-References are inspiration, not a verified ranking or a performance audit. Do not reproduce competitor UI, copy, or assets. Decisions below are proposed for Baizron and are not extracted competitor tokens. Source scope recorded in the document: `Baizron_Technology_PRD_V1(3).pdf` and the latest supplied `screen.webp`.
+References are inspiration, not a verified ranking or a performance audit. Digital Silk is a quality reference only: do not reproduce its UI, exact visual compositions, source code, copy, or assets. Decisions below are original Baizron design direction, not extracted competitor tokens. Source scope recorded in the document: `Baizron_Technology_PRD_V1(3).pdf` and the latest supplied `screen.webp`.
 
 ## 2. Brand colors and typography
 
-Use a light-first theme: predominantly white, pale-slate section separation, deep navy for selected high-impact sections, royal blue for primary actions, sky blue as a supporting accent, and green only for WhatsApp.
+Use the existing owner-approved light-first theme. These values document the shared tokens in `src/app/globals.css`; the approved 3D direction does not introduce new brand colors.
 
-| Token/value | Name           | Use                                                               |
-| ----------- | -------------- | ----------------------------------------------------------------- |
-| `#0B1220`   | Deep Navy      | Dark panels, footer, primary headline tone                        |
-| `#2563EB`   | Royal Blue     | Primary CTA, active links, selected states                        |
-| `#1D4ED8`   | Blue hover     | Primary-button hover and pressed state                            |
-| `#60A5FA`   | Sky Blue       | Highlights and suitable contrast on navy; not small text on white |
-| `#F1F5F9`   | Light Slate    | Soft section separation, muted card fill                          |
-| `#F8FAFC`   | Off-white      | Optional subtle surface                                           |
-| `#FFFFFF`   | White          | Main page surfaces and text on dark areas                         |
-| `#0F172A`   | Ink            | Main body headings and high emphasis                              |
-| `#475569`   | Slate text     | Secondary copy and labels; verify contrast                        |
-| `#E2E8F0`   | Border         | Fine dividers and noncritical outlines                            |
-| `#25D366`   | WhatsApp green | WhatsApp-specific cue; use dark text/icon if needed for contrast  |
+| Token/value | Name            | Use                                            |
+| ----------- | --------------- | ---------------------------------------------- |
+| `#101A2D`   | Midnight Navy   | Brand headings and high-impact dark surfaces   |
+| `#315CF5`   | Royal Blue      | Primary CTA and active controls                |
+| `#2347CE`   | Blue hover      | Primary-button hover and pressed state         |
+| `#A8C0FF`   | Pale Sky        | Supporting artwork accent                      |
+| `#E7EDFF`   | Pale Blue       | Hover surfaces and soft section separation     |
+| `#D6E0FF`   | Pale Blue Press | Pressed surface                                |
+| `#F5F4F0`   | Warm Porcelain  | Main page background                           |
+| `#FFFEFA`   | Soft Surface    | Header, cards, and controls                    |
+| `#111827`   | Ink             | Main text and high emphasis                    |
+| `#596273`   | Muted Slate     | Secondary text                                 |
+| `#E4E6EB`   | Border          | Dividers and noncritical outlines              |
+| `#25D366`   | WhatsApp Green  | WhatsApp only; use dark foreground per the PRD |
 
 ### Typography
 
-| Element          | Typeface and weight | Desktop / mobile                       |
-| ---------------- | ------------------- | -------------------------------------- |
-| Hero H1          | Geist Sans 700      | 56–60 / 34–40 px, 1.1–1.15 line height |
-| H2               | Geist Sans 600–700  | 36–40 / 28–32 px, 1.2 line height      |
-| H3               | Geist Sans 600      | 22–24 / 20–22 px, 1.3 line height      |
-| Body             | Inter 400           | 16–18 / 16 px, 1.55–1.7 line height    |
-| Buttons / labels | Inter 600 / 500     | 14–16 / 14–16 px, 1.4 line height      |
+| Element          | Typeface and weight | Existing shared scale                        |
+| ---------------- | ------------------- | -------------------------------------------- |
+| Display heading  | Geist Sans 700      | `--text-heading-display`, 46–72 px           |
+| Title            | Geist Sans 600–700  | `--text-heading-title`, 32–48 px             |
+| Subtitle         | Geist Sans 600      | `--text-heading-subtitle`, 20–24 px          |
+| Compact heading  | Geist Sans 600      | `--text-heading-compact`, 17–20 px           |
+| Body             | Inter 400           | 16 px, line-height 1.7                       |
+| Small / caption  | Inter 400           | 14 px / 12 px                                |
+| Buttons / labels | Inter 600           | Existing button sizing; minimum 44 px target |
 
-Self-host only necessary variable WOFF2 fonts. Geist Sans and Inter are the proposed pairing; use system sans-serif fallbacks and no more than two families. Logo, palette, imagery, and font pairing require approval; no new branded color scheme is implied.
+Geist Sans and Inter are the existing owner-approved pairing, self-hosted as variable WOFF2 fonts with their SIL Open Font License texts. Use the shared tokens and system fallbacks; do not add another font family. The official logo asset remains pending, so use the existing text wordmark until an approved asset is supplied.
 
 ## 3. Grid, components, and visual rules
 
@@ -73,37 +81,57 @@ Self-host only necessary variable WOFF2 fonts. Geist Sans and Inter are the prop
 
 ### Reusable components
 
-| Component            | Design and interaction                                                                                                                                                           |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Header / nav         | Compact logo left; Services, Portfolio, About, Contact; blue Request a Quote at right. Active route state and visible focus. Mobile menu has labelled close and Escape behavior. |
-| Buttons              | Solid-blue primary, outline/text secondary; WhatsApp green only. Hover, pressed, focus, disabled/loading states; no gratuitous gradients.                                        |
-| Service rows / cards | Four cohesive services. Editorial rows or simple cards with clear title, benefit, and visible detail link. Consistent icons; avoid excessive borders.                            |
-| Project card         | Real device preview, project type, short context, honest “Demo project” label; no fabricated client results.                                                                     |
-| FAQ accordion        | Clear question and expand control; accessible expanded/collapsed state.                                                                                                          |
-| Form controls        | Persistent label, helper text where needed, input border, error, focus, submitting, success, and failure states.                                                                 |
-| Footer               | Deep navy, separate columns for navigation, contact, locations, and legal links; no clutter.                                                                                     |
+| Component            | Design and interaction                                                                                                                                                                                                                                                                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Header / nav         | Compact approved logo/wordmark left; Services, Portfolio, About, Contact; blue Request a Quote at right. Use a visible navy-to-royal-blue gradient header band by default and keep it pinned to the viewport top while scrolling. Active route state and visible focus. Mobile menu has labelled close and Escape behavior. Keep the navigation light and responsive; do not invent a logo mark. |
+| Buttons              | Solid-blue primary, outline/text secondary; WhatsApp green only. Hover, pressed, focus, disabled/loading states; no gratuitous gradients on controls.                                                                                                                                                                                                                                            |
+| Service rows / cards | Four cohesive services. Editorial rows or simple cards with clear title, benefit, and visible detail link. Consistent icons; avoid excessive borders.                                                                                                                                                                                                                                            |
+| Project card         | Real device preview, project type, short context, honest “Demo project” label; no fabricated client results.                                                                                                                                                                                                                                                                                     |
+| FAQ accordion        | Clear question and expand control; accessible expanded/collapsed state.                                                                                                                                                                                                                                                                                                                          |
+| Form controls        | Persistent label, helper text where needed, input border, error, focus, submitting, success, and failure states.                                                                                                                                                                                                                                                                                 |
+| Footer               | Deep navy, separate columns for navigation, contact, locations, and legal links; no clutter.                                                                                                                                                                                                                                                                                                     |
 
-Use authentic licensed technology/workspace photography, minimal props, and consistent crops. Use a cohesive line-icon set. Shadows are subtle and layouts spacious. Do not rely on decorative badges, repeated empty cards, glass effects, or stock images presented as staff.
+Use original, brand-specific 3D artwork supplied by the owner or commercially licensed assets with recorded rights. Device mockups must not imply real clients, results, products, or partner relationships. Use a cohesive line-icon set. Realistic lighting, shadows, and depth may shape the approved artwork; keep UI surface shadows restrained and layouts spacious. Do not use fake staff/customer imagery, decorative badges, repeated empty cards, or stock imagery presented as Baizron work.
+
+### Existing Header review against the approved 3D direction — 24 December 2026
+
+The current Header uses the approved navy/cobalt theme, a text-only Baizron wordmark, primary navigation, a Services disclosure, and a prominent quote CTA. Per owner direction, it displays a navy-to-royal-blue gradient bar by default and stays pinned during scrolling. Its dropdown and mobile menu use lightweight CSS transitions and accessible keyboard/focus behavior. It contains no 3D artwork, parallax, or WebGL.
+
+**Review:** The Header meets the navigation, brand-color, responsive, and accessibility requirements. It does not itself express the cinematic 3D art direction, by design. Keep 3D depth in the future Hero and selected content artwork while keeping global navigation lightweight. The official logo asset is still pending, so the existing text wordmark must not be replaced with an invented mark.
+
+**Approval gate:** No Header redesign or 3D asset is authorized by this review. If the owner expects visible 3D treatment in the Header itself, approve a distinct Header composition and provide/approve its original asset before implementation. This review does not start Sprint 3.
 
 ## 4. Homepage composition
 
-Design the master at desktop 1440 px and mobile 390 px. Preserve the latest Stitch screenshot's editorial direction and exact PRD section order. Improve spacing, contrast, and visual impact without unnecessary restructuring.
+Design the master at desktop 1440 px and mobile 390 px. Preserve the exact PRD section order. The referenced Stitch screenshot is unavailable and must not be treated as a visual requirement or reconstructed by inference.
 
-| Section                 | Layout and required content                                                                                                                                                                         |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Header                  | Compact white navigation and clear blue quote CTA; logo and WhatsApp character are separate.                                                                                                        |
-| Hero                    | Two columns: outcome-focused heading and concise Delhi NCR + remote-worldwide copy with Request a Quote and Chat on WhatsApp on the left; premium device/work visual on the right. Stack on mobile. |
-| Core services           | Four aligned entries: Website Development & Landing Pages; Custom Web Applications & E-Commerce; SEO (local, international, AEO/GEO); Website Redesign & Maintenance.                               |
-| Why Baizron             | Verifiable benefits: clear scope, direct founder-led communication, transparent technical quality. No unearned-results claims.                                                                      |
-| Delivery process        | Deep navy; four stages: discovery/planning, architecture/design, development/testing, launch/support. Clear reading order.                                                                          |
-| Featured demo projects  | Alternating text and realistic device previews from the latest reference. Actual demos only, labelled “Demo project”. If none are ready, owner approves omission/empty state.                       |
-| Technology expertise    | Verified stack only; compact icon/text row, not fake partner marks.                                                                                                                                 |
-| Industries served       | Short readable target-sector list; no implication of previous client work and no P0 industry pages.                                                                                                 |
-| Local + global coverage | Deep navy with subtle map-like illustration. No Mumbai/US office claims. Delhi NCR and remote coverage; link location pages.                                                                        |
-| FAQs                    | Open one question by default if appropriate; address cost, timing, maintenance, SEO, and international delivery without false guarantees.                                                           |
-| Final CTA and footer    | Quote CTA and confirmed contact routes; footer includes location/legal links.                                                                                                                       |
+| Section                 | Layout and required content                                                                                                                                                                                                                                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Header                  | Compact navigation and clear blue quote CTA using the approved theme; logo and WhatsApp character are separate. Keep the header accessible and lightweight.                                                                                                                                                              |
+| Hero                    | Two columns: Delhi NCR + remote-worldwide coverage and the enquiry form; omit the Draft preview eyebrow and separate left-side CTA buttons per owner direction. Use original, layered 3D artwork with realistic navy/royal-blue lighting. Stack in reading order on mobile and retain an accessible static presentation. |
+| Core services           | Four aligned entries: Website Development & Landing Pages; Custom Web Applications & E-Commerce; SEO (local, international, AEO/GEO); Website Redesign & Maintenance.                                                                                                                                                    |
+| Why Baizron             | Verifiable benefits: clear scope, direct founder-led communication, transparent technical quality. No unearned-results claims.                                                                                                                                                                                           |
+| Delivery process        | Deep navy; four stages: discovery/planning, architecture/design, development/testing, launch/support. Clear reading order.                                                                                                                                                                                               |
+| Featured demo projects  | Alternating text and realistic device previews from the latest reference. Actual demos only, labelled “Demo project”. If none are ready, owner approves omission/empty state.                                                                                                                                            |
+| Technology expertise    | Verified stack only; compact icon/text row, not fake partner marks.                                                                                                                                                                                                                                                      |
+| Industries served       | Short readable target-sector list; no implication of previous client work and no P0 industry pages.                                                                                                                                                                                                                      |
+| Local + global coverage | Deep navy with subtle map-like illustration. No Mumbai/US office claims. Delhi NCR and remote coverage; link location pages.                                                                                                                                                                                             |
+| FAQs                    | Open one question by default if appropriate; address cost, timing, maintenance, SEO, and international delivery without false guarantees.                                                                                                                                                                                |
+| Final CTA and footer    | Quote CTA and confirmed contact routes; footer includes location/legal links.                                                                                                                                                                                                                                            |
 
-Draft hero headline: “Websites & software engineered for real business growth.” Supporting copy: “Founder-led development and search visibility for businesses in Delhi NCR and remote clients worldwide.” Final copy needs owner approval.
+### Hero Banner — Sprint 3 approved direction; implementation authorized after Sprint 2
+
+- Use only owner-provided images located in `public/images/hero/`. If that directory has no approved assets, stop and request them; do not substitute root-folder images, generated replacements, or downloaded imagery.
+- Build a premium edge-to-edge continuous 3D artwork wall using the four existing WebP images. Arrange repeated image sequences in multiple tilted vertical columns; use perspective, rotateX/rotateY/rotateZ, layered shadows, and GPU-friendly infinite keyframe movement. Tilt the wall about 17 degrees clockwise and move every column bottom-to-top so the perspective projects the movement diagonally upward to the right. Do not use a traditional image slider, arrows, pagination dots, or noticeable jumps.
+- Place a full-width navy-to-royal-blue gradient between the artwork and all foreground content, with approximately 80–85% opacity on the left and 50–60% on the right. Keep the form above and unaffected by this overlay.
+- Keep foreground headings and form stationary and semantic. Use pure-white supporting copy at 18–20 px, weight 500–600, and 1.6 line-height with a 580–640 px desktop maximum width, a narrower responsive mobile width, and a subtle dark text shadow. Slightly deepen the shared smooth gradient behind the copy for consistent contrast; do not add a separate text panel or overlay edge. Omit the separate left-side Hero CTA buttons and the preview-artwork note per owner direction. Preserve each newspaper image's brightness, proportions, and readable layout; avoid crops or dark overlays that obscure it. Artwork extends behind both the copy and form without displacing SEO-critical text.
+- Keep the Hero's full-width gradient overlay and use the matching navy-to-royal-blue gradient on the pinned Header by default. Preserve white navigation text, the existing text wordmark, dropdown visibility, and navigation behavior.
+- Provide a discreet, non-circular labelled motion control below the Header with a minimum 44 px hit target; pause automatically outside the viewport. Respect `prefers-reduced-motion` with a static presentation and no 3D motion.
+- Keep the desktop Hero approximately 600–650 px tall with 24–32 px vertical padding, allowing the content to expand when necessary. Align the columns while keeping the left copy 24 px higher than the enquiry form; retain the stacked mobile layout. Use a compact 360–400 px enquiry form on the right desktop column and below the headline on mobile. Style it with an ivory `#FFFEFA` surface, the approved 5 px champagne `#E8D5A3` outer border, compact spacing, accessible touch targets, and a gold `#D9BC72` submit button with navy text. Inputs use an ivory fill, an 8 px radius, subtle champagne hover/focus treatment, meaningful placeholders, and clear validation/error states. Include only Name, Company Name, Email Address, Phone Number, privacy disclosure, accessible validation, and an honest frontend-only state until the scheduled backend sprint.
+- Use responsive desktop/mobile layouts. Convert to WebP/AVIF only where file size justifies it and visual/text quality remains clear; retain original source files and record both source and optimized output in the asset register.
+- Keep the implementation CSS-first and static-export compatible. Do not add Three.js/WebGL unless an approved requirement justifies it and performance testing supports it.
+
+Owner-provided draft Hero copy (local preview only until `heroContentApproval` is confirmed): “Transform Your Business with Expert Web Development & AI-Driven SEO.” Supporting copy: “We build high-performance websites, scalable web applications and intelligent SEO strategies to help businesses boost their digital visibility and grow worldwide.”
 
 ## 5. Page templates and launch screens
 
@@ -169,6 +197,14 @@ Show privacy link and honest next-step expectations. Verify communication detail
 - Form errors use text and focus. Respect reduced motion and allow pause.
 - Use descriptive links distinct from body copy. Preserve reading order at every responsive layout.
 
+### 3D, motion, and performance
+
+- Keep all essential copy, navigation, and CTAs as selectable semantic HTML; artwork is supplementary and must not contain the only copy or contact information.
+- Prefer pre-rendered WebP/AVIF assets with explicit dimensions. Use CSS for restrained perspective/entrance effects where suitable; provide a static fallback and avoid layout shift.
+- Respect `prefers-reduced-motion`: disable parallax and nonessential movement and show a static presentation. Preserve keyboard access, reading order, and usable content when animation or JavaScript is unavailable.
+- Use WebGL/Three.js only after design approval and only when a static/CSS composition cannot satisfy the approved requirement. Verify bundle/startup cost, CPU/GPU use, mobile behavior, accessibility, static-export compatibility, and the PRD performance targets before adoption.
+- Validate the finished pages against the PRD's Lighthouse and Core Web Vitals targets; visual effects do not waive those targets.
+
 ### SEO-ready handoff
 
 Use Google Search Central SEO Starter Guide as reference for crawlable navigation, helpful people-first content, and sensible URL organization.
@@ -186,18 +222,18 @@ Performance acceptance from the PRD: mobile Lighthouse Performance ≥95, SEO 10
 
 ### Designer deliverables
 
-| Deliverable       | Acceptance                                                                                                        |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Master theme      | Coherent light-first navy/royal-blue identity, color/text tokens, approved logo, icon style, typography.          |
-| Homepage          | High-fidelity 1440 px desktop and 390 px mobile, all PRD sections and WhatsApp states.                            |
-| Inner pages       | All 15 routes or an approved scope exception; desktop/mobile and consistent reusable templates.                   |
-| Component library | Nav, buttons, service/project cards, accordion, footer, form states, WhatsApp widget states.                      |
-| Asset package     | Licensed images, optimized character media/static poster, icons, font source/licenses, OG artwork.                |
-| Prototype and QA  | Navigation/CTA journey, menu, accordion, enquiry state, WhatsApp dismissal; reflow, focus, contrast, readability. |
+| Deliverable       | Acceptance                                                                                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Master theme      | Coherent light-first navy/royal-blue identity, color/text tokens, approved logo, icon style, typography.                                                      |
+| Homepage          | High-fidelity 1440 px desktop and 390 px mobile, all PRD sections and WhatsApp states.                                                                        |
+| Inner pages       | All 15 routes or an approved scope exception; desktop/mobile and consistent reusable templates.                                                               |
+| Component library | Nav, buttons, service/project cards, accordion, footer, form states, WhatsApp widget states.                                                                  |
+| Asset package     | Original AI-generated or commercially licensed artwork with documented rights, optimized media/static fallbacks, icons, font source/licenses, and OG artwork. |
+| Prototype and QA  | Navigation/CTA journey, menu, accordion, enquiry state, WhatsApp dismissal; reflow, focus, contrast, readability.                                             |
 
 ### Design approval sequence
 
-1. Approve palette, typography, art direction, logo, and character concept.
+1. Keep the existing approved palette and typography. The owner approved this 3D art direction on 24 December 2026; logo and character concept/rights remain separate pending decisions.
 2. Approve desktop/mobile homepage master; freeze approved sections and tokens.
 3. Design service detail, location, portfolio, contact/quote, legal, and 404 screens by reusing the master.
 4. Review every route, component state, breakpoint, and claim against the PRD; revise only defects or approved changes.
@@ -205,7 +241,7 @@ Performance acceptance from the PRD: mobile Lighthouse Performance ≥95, SEO 10
 
 ### No-go criteria
 
-- Generic AI-looking templates, fake customer evidence, overcrowded cards, dull contrast, heavy motion, unreadable mobile UI, or a WhatsApp widget covering critical content.
+- Generic AI-looking templates or artwork, fake customer evidence, overcrowded cards, dull contrast, heavy motion, unreadable mobile UI, or a WhatsApp widget covering critical content.
 - Unapproved scope additions, competitor copies, or unverified contact details, prices, credentials, locations, or claims.
 
-**Source status:** Proposed design baseline, not a completed visual prototype or audited implementation. Owner approval is required for theme, font pairing, logo, image/character rights, contact details, and copy.
+**Source status:** Approved visual direction, not a completed visual prototype or audited implementation. The owner authorized Hero implementation after Sprint 2; final Header/Hero visual approval, asset rights, embedded claims/marks, logo, contact details, and copy remain subject to their separate reviews.

@@ -155,7 +155,7 @@ Also provide `/locations/burari`, `/locations/delhi-ncr`, `/privacy`, `/terms`, 
 ### Homepage order
 
 1. Header.
-2. Hero: value proposition; names Delhi NCR and remote clients worldwide; primary “Request a Quote” and secondary “Chat on WhatsApp”. Draft headline (**Proposed**): “Websites, web apps and SEO for businesses in Delhi NCR and remote clients worldwide”.
+2. Hero: value proposition; names Delhi NCR and remote clients worldwide; integrated enquiry form and no separate left-side CTA buttons per owner-approved PRD update. Owner-provided headline and supporting copy are local-preview-only until content approval.
 3. Services: four cards linking to the four service pages.
 4. Why Baizron: verifiable points only, such as direct communication, founder handling development, clear scope agreed before work, remote delivery.
 5. Delivery process: Discuss → Scope in writing → Design → Build and review → Launch and support.

@@ -1,0 +1,110 @@
+.page {
+  display: flex;
+  min-height: min(44rem, calc(100svh - 5rem));
+  align-items: center;
+  padding-block: clamp(4rem, 10vw, 8rem);
+  background:
+    radial-gradient(circle at 84% 18%, rgb(49 92 245 / 10%), transparent 30rem),
+    var(--color-surface-soft);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.code {
+  margin: 0;
+  color: var(--color-brand-blue);
+  font-family: var(--font-heading);
+  font-size: clamp(4rem, 15vw, 8.5rem);
+  font-weight: 700;
+  letter-spacing: -0.09em;
+  line-height: 0.8;
+}
+
+.title {
+  max-width: 12ch;
+  color: var(--color-brand-navy);
+}
+
+.description {
+  max-width: 52ch;
+  color: var(--color-text-muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.primaryLink,
+.secondaryLink {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-brand-blue);
+  border-radius: var(--radius-button);
+  padding: 0.625rem 1.125rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.primaryLink {
+  background-color: var(--color-brand-blue);
+  color: var(--color-surface-default);
+}
+
+.primaryLink:hover {
+  border-color: var(--color-brand-blue-hover);
+  background-color: var(--color-brand-blue-hover);
+}
+
+.secondaryLink {
+  background-color: var(--color-surface-default);
+  color: var(--color-brand-navy);
+}
+
+.secondaryLink:hover {
+  background-color: var(--color-surface-slate);
+}
+
+.primaryLink:focus-visible,
+.secondaryLink:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .links {
+    align-items: stretch;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .links li,
+  .primaryLink,
+  .secondaryLink {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryLink,
+  .secondaryLink {
+    transition: none;
+  }
+}

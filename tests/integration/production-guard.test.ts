@@ -31,5 +31,6 @@ describe("production pending-value guard", () => {
     expect(result.status).toBe(1);
     expect(result.stderr).toContain("Production build blocked");
     expect(result.stderr).toContain("phone");
+    expect(result.stderr).toContain("heroContentApproval");
   });
 });

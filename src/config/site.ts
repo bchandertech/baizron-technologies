@@ -14,8 +14,28 @@ export const siteNavigation = [
   { label: "Portfolio", href: "/portfolio" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
-  { label: "Request a Quote", href: "/request-a-quote" },
 ] as const;
+
+export const serviceNavigation = [
+  {
+    label: "Website Development & Landing Pages",
+    href: "/services/website-development",
+  },
+  {
+    label: "Web Applications & E-Commerce",
+    href: "/services/web-applications",
+  },
+  { label: "SEO", href: "/services/seo" },
+  {
+    label: "Website Redesign & Maintenance",
+    href: "/services/website-maintenance",
+  },
+] as const;
+
+export const siteQuoteCta = {
+  label: "Request a Quote",
+  href: "/request-a-quote",
+} as const;
 
 const pendingValue = <T>(): SiteValue<T> => ({
   value: null,
@@ -31,6 +51,7 @@ export const siteConfig = {
   retentionPeriod: pendingValue<string>(),
   demoList: pendingValue<readonly string[]>(),
   confirmedServices: pendingValue<readonly string[]>(),
+  heroContentApproval: pendingValue<string>(),
 } satisfies Readonly<Record<string, SiteValue<unknown>>>;
 
 export function getConfirmedValue<T>(setting: SiteValue<T>): T | null {

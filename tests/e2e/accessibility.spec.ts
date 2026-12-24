@@ -11,6 +11,12 @@ test("the current app shell renders and has no automated WCAG violations", async
   await expect(page.getByRole("main")).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(
+    page.getByRole("navigation", { name: "Primary navigation" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Skip to main content" }),
+  ).toHaveAttribute("href", "#main-content");
+  await expect(
     page.getByText("LOCAL PREVIEW · NOT FOR PRODUCTION"),
   ).toHaveCount(0);
 

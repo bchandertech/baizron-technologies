@@ -84,7 +84,7 @@ Use real content and clearly labelled demo projects.
 ### Homepage order
 
 1. Header and navigation.
-2. Hero with value proposition, primary “Request a Quote” CTA, and secondary “Chat on WhatsApp” CTA.
+2. Hero with a value proposition and integrated enquiry form; omit separate left-side Hero CTA buttons. Keep conversion links in the Header and Footer, and keep the WhatsApp contact widget as a separate feature.
 3. Four service cards.
 4. Reasons to choose Baizron (verifiable points only).
 5. Delivery process.
